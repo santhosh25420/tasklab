@@ -1,0 +1,50 @@
+<a class="back-link" routerLink="/organisations"
+  ><span aria-hidden="true">←</span> Back to organisations</a
+>
+
+<div class="page-heading">
+  <div>
+    <h1>Create organisation</h1>
+    <p>You’ll be the owner of this organisation.</p>
+  </div>
+</div>
+
+<form class="surface create-form" (submit)="create($event)" novalidate>
+  <label for="organisation-name">Organisation name</label>
+  <input
+    #nameInput
+    id="organisation-name"
+    type="text"
+    placeholder="Acme Engineering"
+    [formControl]="name"
+    [maxLength]="maxNameLength"
+    [readOnly]="saving()"
+    [attr.aria-invalid]="name.invalid && name.touched ? 'true' : null"
+    [attr.aria-describedby]="name.invalid && name.touched ? 'organisation-name-error' : null"
+    required
+  />
+  @if (name.invalid && name.touched) {
+    <p id="organisation-name-error" class="field-error" role="alert">
+      @if (name.hasError('required')) {
+        Enter an organisation name.
+      } @else if (name.hasError('duplicate')) {
+        You already own an organisation with this name.
+      } @else {
+        Enter a name with {{ maxNameLength }} characters or fewer.
+      }
+    </p>
+  }
+  @if (saveFailed()) {
+    <p class="field-error" role="alert">
+      We couldn’t save your organisation. Check your browser storage settings and try again.
+    </p>
+  }
+  <div class="form-actions">
+    <button class="button button-primary" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Creating…' : saveFailed() ? 'Try again' : 'Create organisation' }}
+    </button>
+    @if (!saving()) {
+      <a class="button button-secondary" routerLink="/organisations">Cancel</a>
+    }
+  </div>
+</form>

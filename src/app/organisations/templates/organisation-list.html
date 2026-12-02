@@ -1,0 +1,50 @@
+<div class="page-heading">
+  <div>
+    <h1>My organisations</h1>
+    <p>Workspaces you own or belong to.</p>
+  </div>
+  <a class="button button-primary" routerLink="/organisations/new">
+    <span aria-hidden="true">+</span> Create organisation
+  </a>
+</div>
+
+@let view = state();
+@switch (view.status) {
+  @case ('loading') {
+    <p class="surface state-panel" role="status">Loading organisations…</p>
+  }
+  @case ('error') {
+    <div class="surface state-panel">
+      <p role="alert">We couldn’t load your organisations.</p>
+      <button type="button" class="button button-secondary" (click)="load()">Try again</button>
+    </div>
+  }
+  @case ('ready') {
+    @if (view.data.length) {
+      <ul class="surface record-list" aria-label="My organisations">
+        @for (organisation of view.data; track organisation.id) {
+          <li>
+            <a class="record-row" [routerLink]="['/organisations', organisation.id]">
+              <span class="organisation-mark" aria-hidden="true">
+                {{ organisation.name.slice(0, 2).toUpperCase() }}
+              </span>
+              <span class="record-copy">
+                <span class="record-title">{{ organisation.name }}</span>
+                <span class="record-description">
+                  {{ organisation.projects.length }}
+                  {{ organisation.projects.length === 1 ? 'project' : 'projects' }}
+                </span>
+              </span>
+              <span class="role" [class.role-owner]="organisation.role === 'Owner'">
+                {{ organisation.role }}
+              </span>
+              <span class="row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="surface state-panel">You haven’t joined any organisations yet.</p>
+    }
+  }
+}

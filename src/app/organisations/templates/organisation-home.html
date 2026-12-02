@@ -1,0 +1,57 @@
+<a class="back-link" routerLink="/organisations"
+  ><span aria-hidden="true">←</span> Back to organisations</a
+>
+
+@let view = state();
+@switch (view.status) {
+  @case ('loading') {
+    <p class="surface state-panel" role="status">Loading organisation…</p>
+  }
+  @case ('error') {
+    <div class="surface state-panel">
+      <p role="alert">We couldn’t load this organisation.</p>
+      <button class="button button-secondary" type="button" (click)="retry.next()">
+        Try again
+      </button>
+    </div>
+  }
+  @case ('ready') {
+    @if (view.data; as organisation) {
+      <div class="page-heading">
+        <div class="organisation-heading">
+          <span class="organisation-mark organisation-mark-large" aria-hidden="true">
+            {{ organisation.name.slice(0, 2).toUpperCase() }}
+          </span>
+          <div>
+            <h1>{{ organisation.name }}</h1>
+            <span class="role" [class.role-owner]="organisation.role === 'Owner'">
+              {{ organisation.role }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      @if (created) {
+        <p class="success-message" role="status">Organisation created.</p>
+      }
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        @if (organisation.projects.length) {
+          <ul class="surface record-list" aria-label="Projects">
+            @for (project of organisation.projects; track project.key) {
+              <li class="record-row project-row">
+                <span class="record-title">{{ project.name }}</span>
+                <span class="project-key">{{ project.key }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="surface state-panel">No projects yet.</p>
+        }
+      </section>
+    } @else {
+      <h1>This organisation is unavailable</h1>
+    }
+  }
+}

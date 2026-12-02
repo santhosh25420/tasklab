@@ -1,0 +1,6 @@
+services:
+  frontend:
+    image: ${TASKLAB_IMAGE:?Set TASKLAB_IMAGE to a published digest}
+    ports:
+      - '127.0.0.1:${TASKLAB_PORT:-8083}:8080'
+    restart: unless-stopped

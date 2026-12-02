@@ -1,0 +1,13 @@
+*
+!angular.json
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig*.json
+!src/
+!src/**
+!public/
+!public/**
+!deploy/
+!deploy/nginx.conf
+/docs/
